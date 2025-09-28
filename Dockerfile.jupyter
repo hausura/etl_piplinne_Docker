@@ -1,0 +1,12 @@
+FROM bde2020/spark-base:3.1.1-hadoop3.2
+
+USER root
+
+# Cài Python + pip trên Alpine
+RUN apk add --no-cache python3 py3-pip && \
+    pip3 install --no-cache-dir notebook jupyterlab findspark
+
+WORKDIR /home/jovyan/work
+EXPOSE 8888
+
+CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--no-browser", "--allow-root"]
